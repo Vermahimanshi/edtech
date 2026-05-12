@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  
+  /* Remove the dark theme defaults that conflict with our component */
+  color-scheme: light;
+  color: #1f2937; /* Neutral gray for light mode */
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Remove any default margins/padding that might interfere */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  /* Remove the centering that's interfering with full-width layouts */
+  display: block;
+  min-width: 320px;
+  min-height: 100vh;
+  /* Let our component handle its own background */
+  background: transparent;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Enhanced link styles for our green theme */
+a {
+  font-weight: 500;
+  color: #10b981; /* Emerald-500 */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #059669; /* Emerald-600 */
+  text-decoration: underline;
+}
+
+/* Reset default heading styles to not interfere with our component */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+h1 {
+  font-size: inherit; /* Let Tailwind handle the sizing */
+  line-height: inherit;
+}
+
+/* Enhanced button styles that work with our theme */
+button {
+  border-radius: 12px; /* More modern rounded corners */
+  border: none; /* Remove default border */
+  padding: 0.75em 1.5em;
+  font-size: 1em;
+  font-weight: 600; /* Slightly bolder */
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transitions */
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Remove default button hover states - let our component handle them */
+button:hover {
+  border-color: transparent;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 2px solid #10b981; /* Green focus ring */
+  outline-offset: 2px;
+}
+
+/* Add some custom animations for enhanced experience */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.8); }
+}
+
+/* Utility classes for our component */
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Ensure proper stacking context for our 3D elements */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Enhanced scrollbar styling for modern browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #10b981, #059669);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #059669, #047857);
+}
+
+/* Remove the media query that switches to light mode - we want consistent theming */
+/* The component will handle its own theming */
+
+/* Ensure our particle background renders properly */
+canvas {
+  display: block;
+  outline: none;
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Better text rendering for our gradients */
+.bg-clip-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ensure proper backdrop blur support */
+.backdrop-blur {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Enhanced selection colors to match our theme */
+::selection {
+  background: rgba(16, 185, 129, 0.3);
+  color: #065f46;
+}
+
+::-moz-selection {
+  background: rgba(16, 185, 129, 0.3);
+  color: #065f46;
+}
+
+/* Improved focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+/* Custom properties for consistent theming */
+:root {
+  --primary-emerald: #10b981;
+  --primary-teal: #0d9488;
+  --primary-green: #22c55e;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --background-primary: #ffffff;
+  --background-secondary: #f9fafb;
+}
+
+/* Responsive typography improvements */
+@media (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    font-size: 13px;
+  }
+}
+
+/* Print styles */
+@media print {
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}
